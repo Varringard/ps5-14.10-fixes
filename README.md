@@ -11,14 +11,21 @@
 
 ## Что входит в этот набор
 
-| Компонент | Версия / Релиз | Что исправлено для 14.10 | Проверено на 14.10 |
+| Компонент | Версия / Релиз | Что исправлено / зачем нужен | Проверено на 14.10 |
 |---|---|---|---|
+| **[kstuff-ng 14.10](https://github.com/nvzard/unofficial-kstuff-14.10-elf/releases/tag/v2026.12.22-8823d23)** | `v2026.12.22-8823d23` | Патчер ядра (`feat/14.00-no-tf`, `P2/P3`, `noxo=1`) для запуска FPKG/fake-SELF. **Ровно этот файл (`2 062 920` B, SHA-256 `5393f005…`) стоит на нашей PS5.** | Да (основной рабочий `kstuff.elf`) |
+| **[ShadowMount+](https://github.com/drakmor/ShadowMountPlus/releases/tag/1.7beta13)** | `1.7beta13` | Автомонтирование папок, `.exfat`, `.ufs`, `.pfs`, регистрация игр и `fakelib`. В `1.7beta13` добавлены retail-офсеты `14.00–14.42` *(на нашей PS5 проверялся `1.7beta12-10-gc6c6b2`)*. | Да (`1.7beta12-10-gc6c6b2`; `1.7beta13` свежее) |
 | **[Overdrive](https://github.com/Varringard/overdrive/releases/tag/v1.1.6)** | `v1.1.6` | Пересобран под `ps5-payload-sdk v0.50` (старый `Overdrive.exfat` на SDK `v0.42` вызывал kernel panic на `14.10`). | Да (`PPSA99058`, 60 fps, сервис и загрузки работают) |
 | **[ampr-emu-ng](https://github.com/Varringard/ampr-emu-ng/releases/tag/v0.5.4-14.10)** | `v0.5.4-14.10` | Обход запрета `sceKernelMprotect` (`0x8002000d EACCES`): прямой экспорт всех 17 APR-функций из `libSceAmpr.sprx`, патчер `patch_eboot_apr.py` и фоновый демон **`ampr-autopatch.elf`** (автоматически патчит папки **и образы `.exfat`**!). | Да: `PPSA35399` (Castlevania, папка), `PPSA06981` (Naruto, `.exfat`), цикл `.exfat` в `ampr-autopatch.elf` |
 | **[np-fake-signin](https://github.com/Varringard/np-fake-signin/releases/tag/v1.4-14.10)** | `v1.4-14.10` | Пересобран под `ps5-payload-sdk v0.50` — убран краш **`SIGILL`** на `14.10` (апстрим `v1.4` собран на SDK `v0.43`). | Да (`auth.dat`, `config.dat` и реестр `USER1` записаны без краша; Remote Play проверяется после ребута) |
 
 ### Прямые ссылки на файлы релизов
 
+- **kstuff-ng `14.10` (сторонний апстрим, `nvzard` `v2026.12.22-8823d23`):**
+  - `kstuff.elf` (`2 062 920` B) — [скачать](https://github.com/nvzard/unofficial-kstuff-14.10-elf/releases/download/v2026.12.22-8823d23/kstuff.elf) → класть в `/data/homebrew/TLG-Tile/kstuff.elf` и `/data/AniketosHEN/kstuff.elf` *(в `payloads/*.auto_start` **НЕ** добавлять — его сам запускает TLG!)*
+  - `kstuff.elf.sha256` — [скачать](https://github.com/nvzard/unofficial-kstuff-14.10-elf/releases/download/v2026.12.22-8823d23/kstuff.elf.sha256)
+- **ShadowMount+ `1.7beta13` (сторонний апстрим, `drakmor`):**
+  - `ShadowMountPlus_1.7beta13.zip` (`1 907 337` B) — [скачать](https://github.com/drakmor/ShadowMountPlus/releases/download/1.7beta13/ShadowMountPlus_1.7beta13.zip) → распаковать `shadowmountplus.elf` в `/data/AniketosHEN/payloads/shadowmountplus.elf` + создать `.auto_start` (`1`)
 - **Overdrive `v1.1.6`:**
   - `Overdrive.exfat` (`223 346 688` B) — [скачать](https://github.com/Varringard/overdrive/releases/download/v1.1.6/Overdrive.exfat)
   - `update.zip` (`48 361 538` B) — [скачать](https://github.com/Varringard/overdrive/releases/download/v1.1.6/update.zip)
